@@ -36,3 +36,34 @@ stateDiagram-v2
     G --> OLZ : przechodzi na obserwatora
 
 ```
+
+## Decyzje projektowe
+
+### 1. Dołączanie do lobby jako użytkownik zalogowany / gość
+
+**Pytanie:**  
+Czy należy rozróżniać gracza zalogowanego od niezalogowanego?
+
+**Wybrane rozwiązanie:**  
+Tak, należy rozróżniać.
+
+Zdecydowaliśmy, że tylko osoba zalogowana powinna mieć możliwość dołączenia do lobby jako gracz. Łatwiej zweryfikować, czy osoba zalogowana jest faktycznie tą osobą, której oczekujemy.
+
+**Konsekwencje:**
+
+- Podwojenie liczby stanów.
+- Zwiększenie liczby przejść między stanami.
+
+### 2. Gra jako użytkownik niezalogowany
+
+**Pytanie:**  
+Czy osoba niezalogowana może mieć stan osoby „grającej”?
+
+**Wybrane rozwiązanie:**  
+Nie, nie może być graczem.
+
+Nie ma możliwości zapisu stanu ani utożsamiania użytkownika niezalogowanego ze stanem postaci z poprzednich sesji.
+
+**Konsekwencje:**
+
+- Tylko zalogowany gracz może przejść do stanu „grającego”.
