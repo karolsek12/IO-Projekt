@@ -1,8 +1,24 @@
 # Modelowanie interakcji -- sequence diagram
 
+<!--toc:start-->
+- [Modelowanie interakcji -- sequence diagram](#modelowanie-interakcji-sequence-diagram)
+  - [Zakres](#zakres)
+  - [Diagram](#diagram)
+    - [Kod](#kod)
+    - [Wersja wyrenderowana](#wersja-wyrenderowana)
+  - [Decyzje projektowe](#decyzje-projektowe)
+    - [1. Poczekalnia jako pośrednik przed lobby](#1-poczekalnia-jako-pośrednik-przed-lobby)
+      - [Wybrane rozwiązanie](#wybrane-rozwiązanie)
+      - [Konsekwencje](#konsekwencje)
+    - [2. Formularz czy wczytanie pliku jako metoda wczytania postaci](#2-formularz-czy-wczytanie-pliku-jako-metoda-wczytania-postaci)
+      - [Wybrane rozwiązanie](#wybrane-rozwiązanie-1)
+      - [Konsekwencje](#konsekwencje-1)
+<!--toc:end-->
+
 ## Zakres
 
-Diagram opisuje realizację dołączania do lobby i dodawania / edycji własnej postaci przez gracza.
+Diagram opisuje realizację dołączania do lobby i
+dodawania / edycji własnej postaci przez gracza.
 
 ## Diagram
 
@@ -63,6 +79,32 @@ end
 
 ## Decyzje projektowe
 
-### 1
+### 1. Poczekalnia jako pośrednik przed lobby
 
-### 2
+Czy użytkownik po wpisaniu poprawnego kodu powinien od razu przejść do lobby?
+
+#### Wybrane rozwiązanie
+
+Nie, użytkownik przechodzi do poczekalni.
+
+W taki sposób Game Master może zweryfikować czy użytkownik powinien dołączyć do gry, czy jest niechcianym gościem.
+
+#### Konsekwencje
+
+Większa złożoność systemu.
+
+### 2. Formularz czy wczytanie pliku jako metoda wczytania postaci
+
+Czy postać gracza powinna być wczytywana poprzez
+wypełnienie formularza czy wczytanie pliku.
+
+#### Wybrane rozwiązanie
+
+Użytkownik musi wypełnić formularz.
+
+Walidacja formularza jest prostsza i bezpieczniejsza niż wczytywanie pliku,
+oraz mniej obciąża serwer.
+
+#### Konsekwencje
+
+Wypełnienie formularza jest mniej przyjazne użytkownikowi.
